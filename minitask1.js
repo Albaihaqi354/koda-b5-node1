@@ -1,46 +1,19 @@
-import { createInterface } from "readline";
+import readline from "node:readline"
+import moment from "moment";
 
-const rl = createInterface({
+const rl = readline.createInterface({
   input: process.stdin,
   output: process.stdout,
 });
 
 rl.question("Masukkan tanggal (format DD-MM-YYYY): ", (inputDate) => {
-  const parts = inputDate.split("-");
+    const parsedDate = moment(inputDate, "DD-MM-YYYY", true);
 
-  if (parts.length !== 3) {
-    console.log("Format tanggal salah");
-    rl.close();
-    return;
-  }
-
-  const [day, month, year] = parts;
-
-  if (
-    day.length !== 2 ||
-    month.length !== 2 ||
-    year.length !== 4 ||
-    isNaN(day) ||
-    isNaN(month) ||
-    isNaN(year)
-  ) {
-    console.log("Format tanggal salah");
-    rl.close();
-    return;
-  }
-
-  const date = new Date(`${year}-${month}-${day}`);
-
-  const valid =
-    date.getFullYear() == year &&
-    date.getMonth() + 1 == Number(month) &&
-    date.getDate() == Number(day);
-
-  if (!valid) {
+  if (!parsedDate.isValid()) {
     console.log("Format tanggal salah");
   } else {
-    const formatted = `${day}/${month}/${year}`;
-    console.log("Hasil konversi:", formatted);
+    const formattedDate = parsedDate.format("DD/MM/YYYY");
+    console.log("Hasil konversi:", formattedDate);
   }
 
   rl.close();

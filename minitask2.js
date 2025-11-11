@@ -1,28 +1,40 @@
-import readline from "readline";
+import { createInterface } from "readline";
 
-const rl = readline.createInterface({
+const rl = createInterface({
   input: process.stdin,
   output: process.stdout,
 });
 
 rl.question("Masukkan tanggal (format DD-MM-YYYY): ", (inputDate) => {
-  const regex = /^(\d{2})-(\d{2})-(\d{4})$/;
-  const match = inputDate.match(regex);
+  const parts = inputDate.split("-");
 
-  if (!match) {
+  if (parts.length !== 3) {
     console.log("Format tanggal salah");
     rl.close();
     return;
   }
 
-  const [_, day, month, year] = match;
+  const [day, month, year] = parts;
 
-  const dateObj = new Date(`${year}-${month}-${day}`);
+  if (
+    day.length !== 2 ||
+    month.length !== 2 ||
+    year.length !== 4 ||
+    isNaN(day) ||
+    isNaN(month) ||
+    isNaN(year)
+  ) {
+    console.log("Format tanggal salah");
+    rl.close();
+    return;
+  }
+
+  const date = new Date(`${year}-${month}-${day}`);
 
   const valid =
-    dateObj.getFullYear() == year &&
-    dateObj.getMonth() + 1 == Number(month) &&
-    dateObj.getDate() == Number(day);
+    date.getFullYear() == year &&
+    date.getMonth() + 1 == Number(month) &&
+    date.getDate() == Number(day);
 
   if (!valid) {
     console.log("Format tanggal salah");
